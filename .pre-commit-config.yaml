@@ -1,0 +1,32 @@
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace        # 删除行尾空白
+      - id: end-of-file-fixer          # 确保文件以换行符结尾
+      - id: check-yaml                 # 检查 YAML 文件语法
+      - id: check-added-large-files    # 防止意外提交大文件
+
+  - repo: https://github.com/psf/black
+    rev: 24.8.0
+    hooks:
+      - id: black                    # 自动格式化 Python 代码
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.1.0
+    hooks:
+      - id: flake8                   # 检查 PEP8 风格和常见错误
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]  # 自动修复
+      - id: ruff-format  # 替代 black（可选）
+
+  - repo: https://github.com/PyCQA/autoflake
+    rev: v2.3.1
+    hooks:
+      - id: autoflake
+        args: [--remove-all-unused-imports, --remove-unused-variables]
